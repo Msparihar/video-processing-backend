@@ -1,4 +1,4 @@
-FROM python:3.11
+FROM python:3.13
 
 # Install system dependencies including FFmpeg
 RUN apt-get update && apt-get install -y \
@@ -12,13 +12,11 @@ RUN pip install uv
 
 WORKDIR /app
 
-# Copy project files
-COPY pyproject.toml .
 COPY . .
 
-# Install dependencies
-RUN uv sync
+# FastAPI checks for the static directory at startup.
+RUN uv sync --locked && mkdir -p static
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -12,6 +12,7 @@ wheels/
 .env
 
 *.mp4
+!/assets/demo.mp4
 *.mov
 *.avi
 *.mkv
@@ -23,5 +24,6 @@ wheels/
 *.flac
 
 # Generated output
+uploads/
 processed/
 static/thumbnails/

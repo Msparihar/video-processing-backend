@@ -1,2 +1,9 @@
 .venv
 .git
+.env
+.demo-work
+data
+uploads
+processed
+static/thumbnails
+ddialog.db
