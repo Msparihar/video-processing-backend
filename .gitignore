@@ -27,3 +27,6 @@ wheels/
 uploads/
 processed/
 static/thumbnails/
+
+# Local SQLite dev database
+ddialog.db
